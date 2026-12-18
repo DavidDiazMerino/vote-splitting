@@ -1,0 +1,8 @@
+✔ [2107/2109] Built Splitting (1.2s)
+Build completed successfully (2109 jobs).
+'Splitting.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splitting.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splitting.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splitting.extraUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splitting.regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Splitting

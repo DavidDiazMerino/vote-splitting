@@ -1,0 +1,12 @@
+r = 2 initial cells 4 initial images 3
+final hulls 4 images incl. midpoints 3 tuples 11 distinct 6
+zeros per degree [0, 0, 0, 4] all coefficients nonnegative
+r = 3 initial cells 20 initial images 9
+final hulls 36 images incl. midpoints 17 tuples 822 distinct 269
+zeros per degree [0, 0, 0, 0, 18] all coefficients nonnegative
+r = 4 initial cells 148 initial images 33
+final hulls 350 images incl. midpoints 94 tuples 55139 distinct 15143
+zeros per degree [0, 0, 0, 0, 0, 48] all coefficients nonnegative
+r = 5 initial cells 2149 initial images 203
+final hulls 3748 images incl. midpoints 457 tuples 7181169 distinct 1730853
+zeros per degree [0, 0, 0, 0, 0, 0, 181] all coefficients nonnegative

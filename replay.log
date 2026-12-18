@@ -1,0 +1,32 @@
+r = 2 initial cells 4 initial images 3
+final hulls 4 images incl. midpoints 3 tuples 11 distinct 6
+zeros per degree [0, 0, 0, 4] all coefficients nonnegative
+r = 3 initial cells 20 initial images 9
+final hulls 36 images incl. midpoints 17 tuples 822 distinct 269
+zeros per degree [0, 0, 0, 0, 18] all coefficients nonnegative
+r = 4 initial cells 148 initial images 33
+final hulls 350 images incl. midpoints 94 tuples 55139 distinct 15143
+zeros per degree [0, 0, 0, 0, 0, 48] all coefficients nonnegative
+r = 5 initial cells 2149 initial images 203
+final hulls 3748 images incl. midpoints 457 tuples 7181169 distinct 1730853
+zeros per degree [0, 0, 0, 0, 0, 0, 181] all coefficients nonnegative
+low 2 images 3 cells 1 tuples 6 all coefficients nonnegative, positive constants
+low 3 images 7 cells 4 tuples 50 all coefficients nonnegative, positive constants
+low 4 images 16 cells 16 tuples 551 all coefficients nonnegative, positive constants
+low 5 images 43 cells 91 tuples 11547 all coefficients nonnegative, positive constants
+2 4 cells agree exactly
+3 20 cells agree exactly
+4 148 cells agree exactly
+5 2149 cells agree exactly
+counts for r=1..5 [2871, 15609, 36201, 52206, 56353] total 163240 band 79426 equalities 11012
+3 (1, 1, 1, 1) 4 pre 1 post 4/7 retention bound 4/7
+7 (2, 2, 2, 2) 8 pre 1 post 91/165 retention bound 8/15
+8 (1, 2, 2, 2, 2) 9 pre 1 post 3499/6435 retention bound 9/17
+extra-unit tests 690046 more than five identities 474255 low formula 25746
+Build completed successfully (2109 jobs).
+'Splitting.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splitting.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splitting.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splitting.extraUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splitting.regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Splitting

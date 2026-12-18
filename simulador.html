@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Quién decide? · Laboratorio de voto</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:980px;padding:4vw 22px 50px;background:#f7f5ec;color:#162e2b;font:17px/1.53 system-ui,sans-serif}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{font:600 12px monospace;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid;padding:12px 0}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04}h1{font-size:clamp(41px,6.6vw,72px);letter-spacing:-.04em;margin:28px 0 15px}
+h2{font-size:28px;margin:0 0 15px}p{max-width:74ch;margin:10px 0 20px}
+button,select{cursor:pointer;font:inherit;color:inherit;background:#fffef8;border:1px solid #9caba3;padding:8px 13px;border-radius:6px}
+button:hover,button[aria-pressed=true]{color:white;background:#114f45}nav,#weights{display:flex;gap:7px;flex-wrap:wrap}
+article{display:grid;grid-template-columns:1fr 1.2fr;gap:26px;margin:22px 0}
+section{padding:24px;border:1px solid #c9cfc5;background:#fffef8;border-radius:12px;min-width:0}
+input{width:100%;margin:12px 0 23px;accent-color:#096557}select{padding:6px 8px}#weights{margin-top:9px}
+strong,output{font-variant-numeric:tabular-nums;font-weight:650}output{color:#075b50}
+small{font-size:14px;color:#425650}#answer{background:#123d37;color:#fffef8;border:none}
+#answer small{color:#c6ddd4}#kept{display:block;color:#bdea9a;font:normal 45px Georgia;margin-bottom:15px}
+.track{height:13px;border-radius:4px;background:#335a53;margin:8px 0 18px;position:relative}
+.bar{background:#b3cbc2;height:100%;border-radius:4px}#afterBar{background:#bdea9a}#floor{position:absolute;height:23px;background:#ffd48d;width:3px;top:-5px}
+#tokens{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0} .token{display:grid;justify-items:center;gap:6px}
+.token b{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#dfded7}.token.mine b{color:#fff;background:#12675b}
+.token.pivot b{outline:3px solid #d87b23;outline-offset:1px}.token.later{opacity:.42}
+#explain{margin:12px 0}footer{margin-top:24px}a{color:inherit}@media(max-width:750px){article{grid-template-columns:1fr;gap:15px}section{padding:18px}nav button{font-size:14px}}
+</style>
+<header><span>Teoría de juegos &nbsp; / &nbsp; Voto ponderado</span><span>Shapley–Shubik</span></header>
+<h1>Ocho votos. ¿Cuánto poder?</h1>
+<p id="intro"></p>
+<nav><button data-i="0">Cuatro partes</button><button data-i="1">Cinco partes</button><button data-i="2">Justo en el límite</button><button data-i="3">Ganar poder</button></nav>
+<article>
+<section>
+<h2>Tu votación</h2>
+<label class="row" for="m">Otros votantes de peso 1 <output id="mo"></output></label>
+<input id="m" type="range" min="1" max="12">
+<label class="row" for="q">Votos necesarios <output id="qo"></output></label>
+<input id="q" type="range" min="1">
+<label class="row" for="r">Tus identidades <select id="r"><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<small>Votos de cada identidad</small><div id="weights"></div>
+</section>
+<section id="answer" aria-live="polite">
+<small>Conservas este porcentaje de tu poder original</small>
+<strong id="kept"></strong>
+<div class="row">Antes de dividir <strong id="before"></strong></div><div class="track"><div id="beforeBar" class="bar"></div></div>
+<div class="row">Tras dividir <strong id="after"></strong></div><div class="track"><div id="afterBar" class="bar"></div><div id="floor"></div></div>
+<small id="limit"></small>
+</section>
+</article>
+<section>
+<div class="row"><h2>Un orden posible tras dividir</h2><button id="mix">Barajar</button></div>
+<small>En verde, tus identidades. En gris, los demás. Debajo de cada ficha se ve la suma acumulada.</small>
+<div id="tokens"></div><p id="explain"></p>
+<small id="orders"></small>
+</section>
+<h2 style="margin-top:32px">Qué mide cada porcentaje</h2>
+<p>Imagina que todos van diciendo «sí» por turnos. Decide quien hace que la suma alcance o supere el mínimo por primera vez. Tu poder es la fracción de todos los órdenes posibles en los que decides tú o una de tus identidades.</p>
+<p>Al barajar solo cambia el ejemplo. Las barras tienen en cuenta todos los órdenes. El porcentaje de arriba divide el poder de después entre el de antes, así que puede superar el 100 %.</p>
+<p>Elige «Justo en el límite». Al repartir cuatro votos en cuatro fichas, las siete fichas son idénticas. La cuarta decide y cuatro de las siete son tuyas. Esa es la intuición del límite. La prueba estudia también todos los repartos desiguales en hasta cinco partes.</p>
+<footer><span>Nota de investigación · 17 dic 2026</span><a href="README.md">Demostración y alcance ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id), pct=x=>(100*x).toLocaleString('es-ES',{maximumFractionDigits:2})+' %', fmt=n=>n.toLocaleString('es-ES');
+const samples=[[7,[2,2,2,2],8],[8,[1,2,2,2,2],9],[3,[1,1,1,1],4],[7,[2,2,2,2],1]];
+const fac=[1];for(let i=1;i<=17;i++)fac[i]=fac[i-1]*i;
+const choose=(n,k)=>fac[n]/(fac[k]*fac[n-k]);
+function power(m,b,t){
+ const N=m+b.length;let win=0;
+ for(let i=0;i<b.length;i++){
+  for(let mask=0;mask<2**b.length;mask++){
+   if(mask>>i&1)continue;
+   let k=0,s=0;
+   for(let j=0;j<b.length;j++)if(mask>>j&1){k++;s+=b[j]}
+   for(let h=Math.max(0,t-b[i]-s);h<=Math.min(m,t-1-s);h++)
+    win+=choose(m,h)*fac[k+h]*fac[N-k-h-1];
+  }
+ }
+ return [win,fac[N]]
+}
+let items=[],threshold=0;
+function showOrder(){
+ let s=0;const div=$('tokens');div.replaceChildren();
+ for(const [w,mine] of items){
+  let x=document.createElement('span'),p=s<threshold&&s+w>=threshold;
+  x.className='token'+(mine?' mine':'')+(p?' pivot':'')+(s>=threshold?' later':'');
+  if(p)$('explain').textContent=(mine?'Decides tú.':'Decide otro votante.')+' La suma pasa de '+s+' a '+(s+w)+' y '+(threshold===1?'basta un voto.':'se necesitan '+threshold+' votos.');
+  s+=w;x.innerHTML='<b>'+w+'</b><small>'+s+'</small>';div.append(x);
+ }
+}
+function calc(i=-1){
+ document.querySelectorAll('nav button').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.i===i));
+ let b=Array.from($('weights').children,x=>+x.value),a=b.reduce((x,y)=>x+y),m=+$('m').value;
+ $('q').max=m+a;let t=threshold=+$('q').value;
+ $('mo').textContent=m;$('qo').textContent=t+' de '+(m+a);
+ document.querySelector('h1').textContent=a+' votos. ¿Cuánto poder?';
+ $('intro').textContent='Tienes '+a+' votos y hay '+m+' '+(m===1?'votante más':'votantes más')+'. '+(t===1?'Basta un voto':'Hacen falta '+t)+' para ganar. ¿Qué pasa si repartes tus votos entre '+b.length+' identidades que entran por separado y en orden aleatorio?';
+ let [w,d]=power(m,b,t),[v,f]=power(m,[a],t),post=w/d,pre=v/f,bound=(m+1)/(2*m+1);
+ for(const [k,p] of [['before',pre],['after',post]]){$(k).textContent=pct(p);$(k+'Bar').style.width=p*100+'%'}
+ $('kept').textContent=pct(post/pre);$('floor').style.left='calc('+pre*bound*100+'% - 1.5px)';
+ $('limit').textContent='La marca dorada señala el mínimo garantizado de poder tras dividir. Es el '+pct(bound)+' de tu poder anterior, equivalente al '+pct(pre*bound)+' de todos los órdenes.';
+ $('orders').textContent='En el reparto elegido decides en '+fmt(w)+' de los '+fmt(d)+' órdenes posibles.';
+ items=[]; for(let j=0;j<Math.max(m,b.length);j++){if(j<b.length)items.push([b[j],true]);if(j<m)items.push([1,false])}
+ showOrder();
+}
+function weights(b){
+ $('weights').replaceChildren();$('r').value=b.length;
+ b.forEach((v,i)=>{let sel=document.createElement('select');sel.setAttribute('aria-label','Votos de la identidad '+(i+1));for(let j=1;j<=10;j++)sel.add(new Option(j,j));sel.value=v;sel.onchange=()=>calc();$('weights').append(sel)});
+}
+function load(i){let [m,b,t]=samples[i];$('m').value=m;weights(b);$('q').max=100;$('q').value=t;calc(i)}
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>load(+btn.dataset.i));
+$('r').onchange=()=>{let b=Array.from($('weights').children,x=>+x.value);weights(Array.from({length:+$('r').value},(_,i)=>b[i]||1));calc()};
+$('q').oninput=$('m').oninput=()=>calc();
+$('mix').onclick=()=>{for(let i=items.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}showOrder()};load(0)
+</script></html>

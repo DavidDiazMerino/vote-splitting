@@ -1,0 +1,4 @@
+counts for r=1..5 [2871, 15609, 36201, 52206, 56353] total 163240 band 79426 equalities 11012
+3 (1, 1, 1, 1) 4 pre 1 post 4/7 retention bound 4/7
+7 (2, 2, 2, 2) 8 pre 1 post 91/165 retention bound 8/15
+8 (1, 2, 2, 2, 2) 9 pre 1 post 3499/6435 retention bound 9/17

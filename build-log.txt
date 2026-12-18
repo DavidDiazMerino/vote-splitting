@@ -1,0 +1,17 @@
+0 cells 4 tested 6 bad 0 vertices 3
+0 cells 20 tested 107 bad 6 vertices 9
+1 cells 30 tested 201 bad 3 vertices 14
+2 cells 36 tested 196 bad 0 vertices 17
+0 cells 148 tested 4604 bad 40 vertices 33
+1 cells 239 tested 7477 bad 20 vertices 60
+2 cells 316 tested 10152 bad 5 vertices 85
+3 cells 350 tested 8581 bad 0 vertices 94
+0 cells 2149 tested 884084 bad 235 vertices 203
+1 cells 2958 tested 591082 bad 137 vertices 280
+2 cells 3347 tested 580551 bad 52 vertices 350
+3 cells 3542 tested 265533 bad 39 vertices 395
+4 cells 3635 tested 232298 bad 22 vertices 422
+5 cells 3682 tested 251374 bad 7 vertices 438
+6 cells 3730 tested 318365 bad 4 vertices 448
+7 cells 3741 tested 130054 bad 2 vertices 453
+8 cells 3748 tested 89298 bad 0 vertices 457
