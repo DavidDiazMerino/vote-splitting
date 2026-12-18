@@ -4,7 +4,7 @@ David Díaz Merino · 18 December 2026 · Game theory · Computer-assisted proof
 
 **Main result.** A strategic voter may split into any number of identities, provided at most five have weight greater than one. Against $m$ other unit voters the group retains at least $(m+1)/(m+C)$ times its former power, where $C$ is the minimum of the quota, its dual, the original weight and $m+1$. The uniform guarantee $(m+1)/(2m+1)$ is sharp for every $m$.
 
-**[Full extension and equality cases](EXTENSION.md)** · [Interactive example in Spanish](simulador.html) · [Literature check](PRIOR.md) · [Replay output](replay.log)
+**[Read the six-page paper](output/pdf/vote-splitting.pdf)** · [Proof snapshot](https://github.com/DavidDiazMerino/vote-splitting/tree/9e425cb4563a5b89a0437434b6c95733c530481d) · **[Full extension and equality cases](EXTENSION.md)** · [Interactive example in Spanish](simulador.html) · [Literature check](PRIOR.md) · [Replay output](replay.log)
 
 The proof below addresses the base case of at most five identities in total and includes the band certificate used in the extension. The [extension](EXTENSION.md) adds a separate low-quota certificate. Both are required for the strongest claim.
 
